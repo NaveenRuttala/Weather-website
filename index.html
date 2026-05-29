@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Weather World</title>
+<link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+<script
+
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://api.windy.com/assets/map-forecast/libBoot.js"></script>
+
+
+
+</head>
+
+<body>
+
+
+
+  <!-- Background Video -->
+
+  <video autoplay muted loop id="bg-video">
+
+    <source id="videoSource" src="background.mp4" type="video/mp4">
+
+    Your browser does not support HTML5 video.
+
+  </video>
+
+
+
+  <!-- Animated Heading -->
+
+  <h1 class="app-title animate">🌍 Weather World</h1>
+
+
+
+  <!-- Time-based label -->
+
+  <div class="time-label" id="timeLabel">--</div>
+
+
+
+ 
+
+<div class="card-border">
+
+  <div class="weather-card">
+
+
+
+    <input type="text" id="cityInput" placeholder="Enter city" />
+
+    <button onclick="getWeather()">Get Weather</button>
+
+    <button onclick="useMyLocation()" class="location-btn">📍 Use My Location</button>
+
+    <ul id="suggestions" class="suggestions"></ul>
+
+
+
+<div id="loadingExtra" class="loading-extra">Loading detailed info...</div>
+
+
+
+    <div id="weatherMap"></div>
+
+
+
+    <div class="map-controls">
+
+      <button onclick="setMapLayer('clouds')">☁️ Clouds</button>
+
+      <button onclick="setMapLayer('precipitation')">🌧️ Rain</button>
+
+      <button onclick="setMapLayer('wind')">💨 Wind</button>
+
+      <button onclick="setMapLayer('temp')">🌡️ Temp</button>
+
+      <button onclick="setMapLayer('humidity')">💧 Humidity</button>
+
+    </div>
+
+
+
+    <div class="unit-toggle">
+
+      <label><input type="radio" name="unit" value="metric" checked> °C</label>
+
+      <label><input type="radio" name="unit" value="imperial"> °F</label>
+
+    </div>
+
+
+
+    <div class="location" id="location">--</div>
+
+    <div class="temperature" id="temperature">--°</div>
+
+    <div class="condition" id="condition">--</div>
+
+
+
+   <div class="details">
+
+  <p id="wind">Wind: --</p>
+
+  <p id="humidity">Humidity: --</p>
+
+  <p id="uv">UV Index: --</p>
+
+  <p id="sunrise">Sunrise: --</p>
+
+  <p id="sunset">Sunset: --</p>
+
+  <p id="moon">Moon Phase: --</p>
+
+  <p id="aqi">Air Quality: --</p>
+
+</div>
+
+
+
+
+
+    <div class="forecast" id="forecast">Loading forecast...</div>
+
+   
+
+  </div>
+
+</div>
+
+
+
+
+
+  <!-- Alert Sound -->
+
+  <audio id="alertSound" src="beep.mp3" preload="auto"></audio>
+
+
+
+  <!-- Mute Button -->
+
+  <button id="muteToggle" class="mute-btn">🔊 Sound On</button>
+
+
+
+  <!-- Script -->
+
+  <script src="script.js"></script>
+
+ 
+
+
+
+
+
+</body>
+
+</html>
